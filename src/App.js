@@ -105,6 +105,32 @@ export default function App() {
 
   const toggleAccordion = (i) => setOpenIndex(openIndex === i ? null : i);
 
+  /* ---------------- Experience Data ---------------- */
+  const experiences = [
+    {
+      title: "AI Instructor",
+      company: "Aitronix",
+      date: "Oct 2025 – Present", 
+      description: "Empowering learners through hands-on, industry-driven education in Artificial Intelligence.",
+      tasks: [
+        "Mentoring students and guiding them through AI concepts and real-world projects.",
+        "Developing and delivering advanced learning modules in Machine Learning, Deep Learning, and NLP.",
+        "Helping aspiring engineers gain the practical skills needed to succeed in the AI field."
+      ]
+    },
+    {
+      title: "AI & Data Science Projects (Freelance)",
+      company: "Self-Directed",
+      date: "2024 – Present",
+      description: "Designed and implemented several end-to-end projects in AI, Machine Learning, and Data Science.",
+      tasks: [
+        "Image Classification using CNN on Fashion MNIST (~88% accuracy).",
+        "AI CV Analysis Assistant using RAG, Gemini LLM, and FAISS.",
+        "Deployed solutions with Streamlit, FastAPI, Git/GitHub, and Microsoft Azure."
+      ]
+    }
+  ];
+
   /* ---------------- Projects Data ---------------- */
   const projects = [
     { 
@@ -663,58 +689,51 @@ export default function App() {
         viewport={{ once: true }}
       >
         <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-start">
-          {/* Left Content */}
+          {/* Left Content (Timeline) */}
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 flex items-center gap-2 text-[#4A4A45]">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-2 text-[#4A4A45]">
               <FaBriefcase /> Experience
             </h2>
             
-            <h3 className="text-base md:text-lg font-semibold text-gray-900">
-              AI & Data Science Projects (Freelance / Self-Directed)
-            </h3>
-            <p className="italic text-gray-600 mb-4 text-sm md:text-base">2024 – Present</p>
+            <div className="space-y-8 border-l-2 border-[#DED8CD] pl-6 ml-2">
+              {experiences.map((exp, index) => (
+                <div key={index} className="relative">
+                  {/* Dot */}
+                  <span className="absolute -left-[31px] top-1 h-4 w-4 rounded-full bg-[#4A4A45] border-2 border-[#EFECE6]"></span>
+                  
+                  <h3 className="text-xl md:text-2xl font-bold text-[#4A4A45]">
+                    {exp.title}
+                  </h3>
+                  <h4 className="text-lg font-semibold text-gray-600 mb-1">
+                    {exp.company}
+                  </h4>
+                  <p className="italic text-gray-500 text-sm mb-3 flex items-center gap-2">
+                    <FaCalendarAlt className="text-xs" /> {exp.date}
+                  </p>
+                  
+                  <p className="text-gray-700 mb-3 font-medium">
+                    {exp.description}
+                  </p>
 
-            <ul className="list-disc pl-4 md:pl-6 space-y-3 text-base md:text-lg leading-relaxed text-gray-700">
-              <li>
-                Designed and implemented several <b>end-to-end projects</b> in AI, 
-                Machine Learning, and Data Science, including:
-                <ul className="list-disc pl-4 md:pl-6 mt-2 space-y-2">
-                  <li>
-                    <b>Image Classification</b> using CNN on Fashion MNIST 
-                    (achieved ~88% accuracy).
-                  </li>
-                  <li>
-                    <b>AI CV Analysis Assistant</b> using RAG, Gemini LLM, and FAISS 
-                    to streamline recruitment processes.
-                  </li>
-                  <li>
-                    Data preprocessing, visualization, and analysis using 
-                    <b> Python, Pandas, Power BI, and advanced ML frameworks.</b>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                Applied <b>Deep Learning, NLP, and Computer Vision techniques</b> 
-                to real-world problems with a focus on automation and efficiency.
-              </li>
-              <li>
-                Deployed solutions with <b>Streamlit, FastAPI, Git/GitHub, 
-                and Microsoft Azure.</b>
-              </li>
-            </ul>
+                  <ul className="list-disc pl-5 space-y-2 text-gray-700 text-sm md:text-base">
+                    {exp.tasks.map((task, i) => (
+                      <li key={i}>{task}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Right Image & Note */}
-          <div className="flex flex-col items-center text-center space-y-6 mt-8 md:mt-0">
+          <div className="flex flex-col items-center text-center space-y-6 mt-8 md:mt-0 sticky top-24">
             <img
               src="/experience.png"
               alt="Experience Illustration"
               className="rounded-2xl shadow-lg w-full max-w-md border-4 border-[#DED8CD]"
             />
-            <p className="italic text-gray-700 text-base md:text-lg max-w-md">
-              ✨ Passionate about turning ideas into intelligent systems that solve 
-              real-world problems and create measurable impact. Always eager to 
-              innovate and push boundaries.
+            <p className="italic text-gray-700 text-base md:text-lg max-w-md bg-white p-4 rounded-xl shadow-sm border border-[#DED8CD]">
+              ✨ "Giving back by teaching what I’ve learned and continuing to grow alongside talented learners."
             </p>
           </div>
         </div>
