@@ -3,10 +3,10 @@
 import Link from "next/link";
 import type { ComponentProps, MouseEvent } from "react";
 
-export const DUST_EVENT = "dust:go";
+export const ERASE_EVENT = "erase:go";
 
-/** True when a click on this href should play the dust transition. */
-function wantsDust(e: MouseEvent<HTMLAnchorElement>, href: string) {
+/** True when a click on this href should play the erase-and-rewrite transition. */
+function wantsErase(e: MouseEvent<HTMLAnchorElement>, href: string) {
   if (!href || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const to = new URL(href, window.location.href);
@@ -15,15 +15,15 @@ function wantsDust(e: MouseEvent<HTMLAnchorElement>, href: string) {
 }
 
 /**
- * A Link that asks <DustOverlay> to turn the page into dust before navigating.
+ * A Link that asks <EraseOverlay> to wipe the page before navigating.
  * Falls back to a normal navigation for new-tab clicks and reduced motion.
  */
-export function DustLink({ href, onClick, ...rest }: ComponentProps<typeof Link> & { href: string }) {
+export function EraseLink({ href, onClick, ...rest }: ComponentProps<typeof Link> & { href: string }) {
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
-    if (!wantsDust(e, href)) return;
+    if (!wantsErase(e, href)) return;
     e.preventDefault();
-    window.dispatchEvent(new CustomEvent(DUST_EVENT, { detail: { href } }));
+    window.dispatchEvent(new CustomEvent(ERASE_EVENT, { detail: { href } }));
   };
   return <Link href={href} onClick={handle} {...rest} />;
 }

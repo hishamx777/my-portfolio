@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { PlanBoard } from "@/components/PlanBoard";
-import { DustLink } from "@/components/DustLink";
-import { chapterPath, home, profile, type ChapterKey } from "@/lib/content";
+import { EraseLink } from "@/components/EraseLink";
+import { chapterPath, home, profile, whatsappUrl, type ChapterKey } from "@/lib/content";
 
 const order: ChapterKey[] = ["builder", "engineer", "mentor"];
 
@@ -15,9 +15,9 @@ export default function Home() {
             {home.headlinePrefix}{" "}
             {order.map((k, i) => (
               <span key={k}>
-                <DustLink href={chapterPath[k]} className="hl">
+                <EraseLink href={chapterPath[k]} className="hl">
                   {profile.chapters[k]}
-                </DustLink>
+                </EraseLink>
                 {i < order.length - 1 ? " + " : ""}
               </span>
             ))}
@@ -31,6 +31,14 @@ export default function Home() {
       <footer style={{ display: "flex", flexWrap: "wrap", gap: "12px 32px", justifyContent: "space-between", alignItems: "baseline", padding: "32px 0 48px" }}>
         <p className="hand" style={{ margin: 0, fontSize: 28, color: "var(--pen)" }}>
           {home.footerNote} <a href={`mailto:${profile.email}`} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>{profile.email}</a>
+          {whatsappUrl && (
+            <>
+              {" "}or{" "}
+              <a href={whatsappUrl} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                WhatsApp
+              </a>
+            </>
+          )}
         </p>
         <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>{profile.name}, 2026</p>
       </footer>

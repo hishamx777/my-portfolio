@@ -25,7 +25,7 @@ at `/keystatic` edits it with forms. See [docs/EDITING.md](docs/EDITING.md).
   sets it before the first paint: saved choice first, otherwise the device setting.
 - **Plan board** (`components/PlanBoard.tsx`): a 16:10 board with items placed in percentages
   so the red strings stay attached. Under 900px it becomes one red thread down the page.
-- **Dust transition** (`components/DustOverlay.tsx`): moving between chapters breaks the photos
-  into grains on a canvas. It is skipped for new-tab clicks and when the visitor has
-  reduced motion turned on.
+- **Erase transition** (`components/EraseOverlay.tsx`): moving between chapters, a board eraser
+  wipes the page and the next one writes itself in. Skipped for new-tab clicks and when the
+  visitor has reduced motion turned on.
 - **Editor** (`keystatic.config.ts`, `app/(admin)`): Keystatic, stored in this repo.

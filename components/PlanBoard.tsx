@@ -1,6 +1,6 @@
 import { Polaroid } from "./Polaroid";
 import { Checklist } from "./Checklist";
-import { DustLink } from "./DustLink";
+import { EraseLink } from "./EraseLink";
 import { home, profile } from "@/lib/content";
 
 /*
@@ -58,7 +58,7 @@ export function PlanBoard() {
         <span className="pin" aria-hidden="true" />
         <div className="t">{home.roadmapTitle}</div>
         <div>{home.roadmapText}</div>
-        <DustLink href="/builder">{home.roadmapLink}</DustLink>
+        <EraseLink href="/builder">{home.roadmapLink}</EraseLink>
       </div>
 
       <Polaroid
@@ -81,7 +81,7 @@ export function PlanBoard() {
         <span className="pin" aria-hidden="true" />
         <div className="t">{home.lookingTitle}</div>
         <div>{home.lookingText}</div>
-        <DustLink href="/engineer">{home.lookingLink}</DustLink>
+        <EraseLink href="/engineer">{home.lookingLink}</EraseLink>
       </div>
 
       <Polaroid

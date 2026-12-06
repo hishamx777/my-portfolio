@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { DustOverlay } from "@/components/DustOverlay";
+import { EraseOverlay } from "@/components/EraseOverlay";
 import { profile } from "@/lib/content";
 import "./globals.css";
 
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <DustOverlay />
+        <EraseOverlay />
         <Analytics />
       </body>
     </html>

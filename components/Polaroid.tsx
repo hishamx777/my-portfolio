@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { DustLink } from "./DustLink";
+import { EraseLink } from "./EraseLink";
 
 type Props = {
   src: string;
@@ -50,9 +50,9 @@ export function Polaroid({
   const cls = `polaroid ${className}`;
   const st = { transform: `rotate(${tilt}deg)`, ...style };
   return href ? (
-    <DustLink href={href} className={cls} style={st}>
+    <EraseLink href={href} className={cls} style={st}>
       {inner}
-    </DustLink>
+    </EraseLink>
   ) : (
     <div className={cls} style={st}>
       {inner}

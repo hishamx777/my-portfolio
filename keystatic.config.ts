@@ -63,6 +63,11 @@ export default config({
         role: text("Role", "Shown under your name in share previews"),
         description: longText("Short description", "Used by Google for the home page"),
         email: text("Email"),
+        whatsapp: fields.text({
+          label: "WhatsApp number",
+          description: "Country code and number, digits only, e.g. 201508278230. Leave empty to hide WhatsApp.",
+          validation: { pattern: { regex: /^\d*$/, message: "Digits only, no + or spaces" } },
+        }),
         github: href("GitHub"),
         linkedin: href("LinkedIn"),
         kaggle: href("Kaggle"),

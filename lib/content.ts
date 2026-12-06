@@ -18,6 +18,8 @@ export type Profile = {
   role: string;
   description: string;
   email: string;
+  /** Country code + number, digits only. Empty hides WhatsApp everywhere. */
+  whatsapp: string;
   github: string;
   linkedin: string;
   kaggle: string;
@@ -101,5 +103,9 @@ export const chapterPath: Record<ChapterKey, string> = {
   engineer: "/engineer",
   mentor: "/mentor",
 };
+
+const waDigits = (profile.whatsapp ?? "").replace(/\D/g, "");
+/** wa.me opens a WhatsApp chat on phones and WhatsApp Web on computers. */
+export const whatsappUrl = waDigits ? `https://wa.me/${waDigits}` : "";
 
 export const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);

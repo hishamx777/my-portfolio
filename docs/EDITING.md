@@ -5,7 +5,7 @@ The editing panel (Keystatic) at **/keystatic** shows those files as simple form
 
 | Form in the panel | File | What it controls |
 | --- | --- | --- |
-| Profile, links and photos | `content/profile.json` | name, email, GitHub, LinkedIn, Kaggle, CV file, the 3 photos, the 3 chapter names |
+| Profile, links and photos | `content/profile.json` | name, email, WhatsApp, GitHub, LinkedIn, Kaggle, CV file, the 3 photos, the 3 chapter names |
 | Home: the plan board | `content/home.json` | headline, sticky note checklist, notes on the board |
 | Chapter: builder | `content/builder.json` | the IQHire page |
 | Chapter: engineer | `content/engineer.json` | projects, education, honors, toolkit, quotes |
