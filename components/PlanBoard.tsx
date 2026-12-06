@@ -6,8 +6,9 @@ import { home, profile } from "@/lib/content";
 /*
  * Desktop: a 16:10 board, every item placed in % so the red strings (one SVG
  * in a 1600x1000 viewBox) stay attached at any width.
- * Phone (<900px): items stack in story order along one red thread (see globals.css).
- * `order` sets that phone story order; it does nothing on the desktop board.
+ * Phone (<1000px): items stack in story order along one red thread (see globals.css).
+ * Items are written in story order, so phones and keyboard users meet them in that order;
+ * on desktop each one is placed by its left/top.
  */
 export function PlanBoard() {
   const p = profile.photos;
@@ -42,15 +43,22 @@ export function PlanBoard() {
         focus="50% 28%"
         pin
         priority
-        style={{ order: 1, left: "6%", top: "5%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
+        style={{ left: "6%", top: "5%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
       />
 
-      <div className="it sticky" style={{ order: 2, left: "38%", top: "4%", width: "24%", transform: "rotate(1.5deg)", padding: "1.6% 1.8%" }}>
+      <div className="it sticky" style={{ left: "38%", top: "4%", width: "24%", transform: "rotate(1.5deg)", padding: "1.6% 1.8%" }}>
         <span className="pin" aria-hidden="true" />
         <h2 style={{ margin: 0, fontWeight: 700, fontSize: "clamp(24px, 2.2vw, 34px)", lineHeight: 1 }}>{home.planTitle}</h2>
         <div style={{ marginTop: 10, fontSize: "clamp(18px, 1.55vw, 25px)", lineHeight: 1.25 }}>
           <Checklist items={home.plan} />
         </div>
+      </div>
+
+      <div className="it note" style={{ left: "3%", top: "60%", width: "29%", transform: "rotate(-1deg)" }}>
+        <span className="pin" aria-hidden="true" />
+        <div className="t">{home.roadmapTitle}</div>
+        <div>{home.roadmapText}</div>
+        <DustLink href="/builder">{home.roadmapLink}</DustLink>
       </div>
 
       <Polaroid
@@ -63,8 +71,18 @@ export function PlanBoard() {
         focus="50% 22%"
         pin
         priority
-        style={{ order: 4, left: "74%", top: "3%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
+        style={{ left: "74%", top: "3%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
       />
+
+      <div
+        className="it note"
+        style={{ left: "68%", top: "55%", width: "28%", transform: "rotate(1.5deg)", border: "2px dashed var(--pen)", padding: "1.4% 1.6%", borderRadius: 14 }}
+      >
+        <span className="pin" aria-hidden="true" />
+        <div className="t">{home.lookingTitle}</div>
+        <div>{home.lookingText}</div>
+        <DustLink href="/engineer">{home.lookingLink}</DustLink>
+      </div>
 
       <Polaroid
         className="it"
@@ -76,27 +94,10 @@ export function PlanBoard() {
         ratio={1 / 0.82}
         focus="50% 30%"
         pin
-        style={{ order: 6, left: "40%", top: "51%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
+        style={{ left: "40%", top: "51%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
       />
 
-      <div className="it note" style={{ order: 3, left: "3%", top: "60%", width: "29%", transform: "rotate(-1deg)" }}>
-        <span className="pin" aria-hidden="true" />
-        <div className="t">{home.roadmapTitle}</div>
-        <div>{home.roadmapText}</div>
-        <DustLink href="/builder">{home.roadmapLink}</DustLink>
-      </div>
-
-      <div
-        className="it note"
-        style={{ order: 5, left: "68%", top: "55%", width: "28%", transform: "rotate(1.5deg)", border: "2px dashed var(--pen)", padding: "1.4% 1.6%", borderRadius: 14 }}
-      >
-        <span className="pin" aria-hidden="true" />
-        <div className="t">{home.lookingTitle}</div>
-        <div>{home.lookingText}</div>
-        <DustLink href="/engineer">{home.lookingLink}</DustLink>
-      </div>
-
-      <div className="it note" style={{ order: 7, left: "63%", top: "88%", width: "20%", color: "var(--muted)", fontSize: "clamp(18px, 1.5vw, 24px)", transform: "rotate(-2deg)" }}>
+      <div className="it note" style={{ left: "63%", top: "88%", width: "20%", color: "var(--muted)", fontSize: "clamp(18px, 1.5vw, 24px)", transform: "rotate(-2deg)" }}>
         <span className="pin" aria-hidden="true" />
         {home.mentorNote}
       </div>

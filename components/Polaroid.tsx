@@ -28,7 +28,7 @@ export function Polaroid({
   ratio = 1 / 1.05,
   focus = "50% 25%",
   href,
-  sizes = "(max-width: 900px) 340px, 22vw",
+  sizes = "(max-width: 1000px) 340px, 22vw",
   priority,
   className = "",
   style,

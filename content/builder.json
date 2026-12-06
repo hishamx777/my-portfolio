@@ -37,7 +37,7 @@
       "text": "60% answer accuracy, 40% response time: one ranked shortlist."
     }
   ],
-  "stackLine": "Built with Next.js, FastAPI, PostgreSQL, Docker, Whisper, YOLOv8 and MCP.",
+  "stackLine": "Being built with Next.js, FastAPI, PostgreSQL, Docker, Whisper, YOLOv8 and MCP.",
   "statusTitle": "Where it stands",
   "statusIntro": "From prototype to product, one box at a time.",
   "status": [

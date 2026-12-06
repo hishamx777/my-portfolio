@@ -6,6 +6,7 @@ import { isExternal, profile, type CardItem, type ChapterKey, type Link, type Qu
 
 /** Internal links get the dust transition, external ones open normally. */
 export function SmartLink({ href, className, style, children }: { href: string; className?: string; style?: CSSProperties; children: ReactNode }) {
+  if (!href) return null; // a link cleared in the editor simply disappears
   return isExternal(href) ? (
     <a href={href} className={className} style={style}>
       {children}
@@ -157,7 +158,7 @@ export function CtaBox({ title, button }: { title: string; button: Link }) {
   return (
     <section className="cta-box">
       <h2>{title}</h2>
-      <SmartLink href={button.href} className="btn btn-solid">
+      <SmartLink href={button?.href} className="btn btn-solid">
         {button.label}
       </SmartLink>
     </section>

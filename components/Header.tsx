@@ -39,8 +39,9 @@ export function Header({ current }: { current?: ChapterKey }) {
       ) : (
         <nav aria-label="Contact">
           <a href={`mailto:${profile.email}`}>Email</a>
-          <a href={profile.github}>GitHub</a>
-          <a href={profile.linkedin}>LinkedIn</a>
+          {profile.github && <a href={profile.github}>GitHub</a>}
+          {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
+          {profile.kaggle && <a href={profile.kaggle}>Kaggle</a>}
         </nav>
       )}
 

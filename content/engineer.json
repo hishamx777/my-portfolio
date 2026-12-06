@@ -23,7 +23,7 @@
     {
       "tag": "NLP",
       "name": "Arabic Sentiment Classifier",
-      "description": "Sentiment analysis for Arabic text, deployed as an app you can try.",
+      "description": "Sentiment analysis for Arabic text.",
       "href": "https://github.com/hishamx777/arabic-sentiment-classifier"
     },
     {
@@ -49,7 +49,7 @@
   "education": [
     {
       "title": "B.Sc. Computer Science, AI track",
-      "detail": "Higher Institute of Computer Science and Information Systems, 6th of October. 2021 to 2026. Graduation project: AI-powered recruitment system and CV analysis, graded Excellent."
+      "detail": "Higher Institute of Computer Science and Information Systems, 6th of October. 2021 to 2026. Graduation project graded Excellent."
     },
     {
       "title": "NLP training, NTI",

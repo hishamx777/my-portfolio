@@ -260,7 +260,7 @@ a.polaroid:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .board {
     aspect-ratio: auto;
     display: flex;
@@ -438,8 +438,6 @@ a.card:focus-visible {
 .dust-canvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   pointer-events: none;
   z-index: 100;
 }

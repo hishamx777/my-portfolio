@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { extname, join, normalize } from "node:path";
 import { profile } from "@/lib/content";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -9,14 +9,17 @@ export const ogSize = { width: 1200, height: 630 };
 async function loadAssets(publicPath: string) {
   "use cache";
   const b64 = (b: Buffer) => b.toString("base64");
-  // Photos must live in /public/images (that is where the editor uploads them).
+  // Photos live under /public/images (the editor may put them in a subfolder).
+  const rel = normalize(publicPath).replace(/^[/\\]*images[/\\]/, "");
+  const type = { ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png" }[extname(rel).toLowerCase()];
+  const safe = type && !rel.startsWith("..") && publicPath.startsWith("/images/");
   const [bricolage, caveat, img] = await Promise.all([
     readFile(join(process.cwd(), "assets", "og", "bricolage-800.woff")).then(b64),
     readFile(join(process.cwd(), "assets", "og", "caveat-700.woff")).then(b64),
-    readFile(join(process.cwd(), "public", "images", basename(publicPath))).then(b64),
+    // A missing or unsupported photo (e.g. .webp) gives a preview without the photo, not a failed build.
+    safe ? readFile(join(process.cwd(), "public", "images", rel)).then(b64, () => "") : Promise.resolve(""),
   ]);
-  const type = publicPath.endsWith(".png") ? "png" : "jpeg";
-  return { bricolage, caveat, img: `data:image/${type};base64,${img}` };
+  return { bricolage, caveat, img: img ? `data:image/${type};base64,${img}` : "" };
 }
 
 /** Share preview: graph paper, a handwritten kicker, the headline and a taped photo. */
@@ -46,10 +49,10 @@ export async function renderOg({ kicker, title, photoPath }: { kicker: string; t
           <div style={{ fontFamily: "Bricolage", fontSize: 72, lineHeight: 1.02, letterSpacing: -3, marginTop: 12 }}>{title}</div>
           <div style={{ fontFamily: "Bricolage", fontSize: 28, marginTop: 36, color: "#46536f" }}>{profile.name}</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", background: "#fff", padding: 16, transform: "rotate(3deg)", boxShadow: "0 18px 36px rgba(10,20,40,.25)" }}>
+        {img && <div style={{ display: "flex", flexDirection: "column", background: "#fff", padding: 16, transform: "rotate(3deg)", boxShadow: "0 18px 36px rgba(10,20,40,.25)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
           <img src={img} width={330} height={410} style={{ objectFit: "cover", objectPosition: "50% 25%" }} alt="" />
-        </div>
+        </div>}
       </div>
     ),
     {
