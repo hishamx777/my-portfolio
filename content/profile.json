@@ -1,0 +1,23 @@
+{
+  "name": "Hisham Mislhy",
+  "role": "AI Engineer",
+  "description": "AI engineer in Cairo. Building IQHire, mentoring at Aitronix, and looking for my first AI engineering role.",
+  "email": "h.mislhy.ai@gmail.com",
+  "github": "https://github.com/hishamx777",
+  "linkedin": "https://www.linkedin.com/in/hishammislhy",
+  "kaggle": "https://www.kaggle.com/hishamx777",
+  "cvFile": "",
+  "photos": {
+    "builder": "/images/builder.jpg",
+    "builderAlt": "Hisham outdoors holding an iced coffee",
+    "engineer": "/images/engineer.jpg",
+    "engineerAlt": "Hisham in a suit holding his graduation project book",
+    "mentor": "/images/mentor.jpg",
+    "mentorAlt": "Hisham explaining a CNN project in front of a screen"
+  },
+  "chapters": {
+    "builder": "builder",
+    "engineer": "engineer",
+    "mentor": "mentor"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "metaTitle": "Hisham Mislhy, AI instructor and mentor",
+  "metaDescription": "AI Instructor and Mentor at Aitronix. Machine learning, deep learning and NLP, from the math to a deployed notebook.",
+  "kicker": "the mentor",
+  "title": "I explain it until it clicks, for them and for me.",
+  "intro": "AI Instructor and Mentor at Aitronix since October 2025. I take students from the math under the model to a notebook they can run, explain and deploy themselves.",
+  "primaryCta": {
+    "label": "Invite me to teach",
+    "href": "mailto:h.mislhy.ai@gmail.com?subject=Teaching"
+  },
+  "secondaryCta": {
+    "label": "Open a session notebook",
+    "href": "https://github.com/hishamx777/Fashion_Mnist"
+  },
+  "photoCaption": "live: CNN session at Aitronix",
+  "teachTitle": "What I teach",
+  "topics": [
+    {
+      "tag": "machine learning",
+      "name": "The foundations",
+      "description": "Regression, classification, clustering and time series, with the math behind each.",
+      "href": ""
+    },
+    {
+      "tag": "deep learning",
+      "name": "Neural nets and CNNs",
+      "description": "Build, train and evaluate, then deploy the notebook. End to end.",
+      "href": "https://github.com/hishamx777/Fashion_Mnist"
+    },
+    {
+      "tag": "NLP",
+      "name": "From tokens to RAG",
+      "description": "Tokenization, RNNs, transformers and retrieval, including Arabic text.",
+      "href": ""
+    }
+  ],
+  "logTitle": "Teaching log",
+  "log": [
+    {
+      "title": "Dec 2026: online lectures",
+      "detail": "Recorded AI lectures for remote learners."
+    },
+    {
+      "title": "2026: CNN practice session, Aitronix",
+      "detail": "Walked deep learning students through my Fashion-MNIST CNN, from data to a deployed notebook."
+    },
+    {
+      "title": "Oct 2025 onward: AI Instructor and Mentor, Aitronix",
+      "detail": "Mentoring students through ML, DL and NLP modules and their projects."
+    }
+  ],
+  "quotesTitle": "From my students",
+  "quotes": [],
+  "ctaTitle": "Running a course or a bootcamp? Let's talk.",
+  "ctaButton": {
+    "label": "Email me",
+    "href": "mailto:h.mislhy.ai@gmail.com?subject=Teaching"
+  }
+}

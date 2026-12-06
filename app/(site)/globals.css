@@ -1,0 +1,458 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens: notebook (light) and blackboard (dark) ---------- */
+:root,
+[data-theme="light"] {
+  --paper: #f7f9fc;
+  --grid: #dfe6f3;
+  --ink: #14213d;
+  --muted: #46536f;
+  --hl: #ffe14d;
+  --pen: #c8243a;
+  --card: #ffffff;
+  --sticky: #ffe68a;
+  --shadow: rgba(10, 20, 40, 0.2);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #1d2b27;
+  --grid: #2a3b35;
+  --ink: #eef2ea;
+  --muted: #b3c0b8;
+  --hl: #7e6a12;
+  --pen: #f4a9a0;
+  --card: #f3f1ea;
+  --sticky: #f1dc86;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+/* Paper stays paper on the blackboard, so text on cards keeps dark ink. */
+:root {
+  --card-ink: #14213d;
+  --card-muted: #46536f;
+  --card-pen: #c8243a;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage);
+  --font-hand: var(--font-caveat);
+}
+
+html {
+  background-color: var(--paper);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transition: background-color 0.4s, color 0.4s;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 4px;
+}
+
+.hand {
+  font-family: var(--font-caveat), cursive;
+}
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+.wrap-narrow {
+  max-width: 1240px;
+}
+.hl {
+  background-image: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  padding: 0 0.06em;
+}
+
+/* ---------- Header ---------- */
+.hdr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  padding: 26px 0;
+}
+.hdr .nm {
+  margin-right: auto;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.hdr nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hdr nav .off {
+  color: var(--muted);
+}
+.tgl {
+  flex: none;
+  width: 150px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-theme="dark"] .tgl .to-dark,
+[data-theme="light"] .tgl .to-light,
+:root:not([data-theme]) .tgl .to-light {
+  display: none;
+}
+@media (max-width: 640px) {
+  .hdr nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn-solid {
+  background: var(--pen);
+  color: var(--paper);
+}
+.btn-line {
+  border: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Polaroid (taped photo) ---------- */
+.polaroid {
+  display: block;
+  position: relative;
+  background: var(--card);
+  padding: 14px 14px 18px;
+  box-shadow: 0 14px 30px var(--shadow);
+  color: var(--card-ink);
+}
+.polaroid .photo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.polaroid .tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 104px;
+  height: 26px;
+  margin-left: -52px;
+  background: var(--hl);
+  opacity: 0.8;
+  z-index: 1;
+}
+.polaroid .cap {
+  font-family: var(--font-caveat), cursive;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.1;
+  margin-top: 10px;
+}
+a.polaroid {
+  transition: transform 0.35s ease;
+}
+a.polaroid:hover,
+a.polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.03) !important;
+  z-index: 5;
+}
+
+/* ---------- Sticky note checklist ---------- */
+.sticky {
+  background: var(--sticky);
+  color: #2b2410;
+  box-shadow: 0 10px 22px var(--shadow);
+  font-family: var(--font-caveat), cursive;
+}
+.sticky ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sticky li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.box {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  border: 2px solid currentColor;
+}
+.box.done {
+  background: linear-gradient(45deg, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%);
+}
+
+/* ---------- Plan board ---------- */
+.board {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.board .it {
+  position: absolute;
+}
+.board .strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.board .thread,
+.board .pin {
+  display: none;
+}
+.board .note {
+  font-family: var(--font-caveat), cursive;
+  font-size: clamp(20px, 1.75vw, 28px);
+  line-height: 1.2;
+}
+.board .note .t {
+  color: var(--pen);
+  font-weight: 700;
+}
+.board .note a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--pen);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .board {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 8px 0 8px 40px;
+  }
+  .board .it {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: 340px;
+  }
+  .board .strings {
+    display: none;
+  }
+  .board .thread {
+    display: block;
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 20px;
+    height: 100%;
+  }
+  .board .pin {
+    display: block;
+    position: absolute;
+    left: -38px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--pen);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ---------- Chapter pages ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(16px, 3vw, 40px) 0 clamp(48px, 6vw, 80px);
+}
+.hero h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(42px, 6vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.kicker {
+  margin: 0 0 14px;
+  font-family: var(--font-caveat), cursive;
+  font-size: 30px;
+  color: var(--pen);
+  transform: rotate(-1.5deg);
+  transform-origin: left;
+}
+.lead {
+  margin: 24px 0 0;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sec {
+  padding: 8px 0 56px;
+}
+.sec-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  margin-bottom: 28px;
+}
+.sec-title h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 46px);
+  letter-spacing: -0.03em;
+}
+.sec-title .hand {
+  font-size: 26px;
+  color: var(--pen);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  color: var(--card-ink);
+  padding: 24px;
+  box-shadow: 0 8px 18px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card.ruled {
+  border-top: 5px solid var(--card-pen);
+}
+.card .tag {
+  font-family: var(--font-caveat), cursive;
+  font-size: 25px;
+  color: var(--card-pen);
+}
+.card .name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.card p,
+.card .desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--card-muted);
+}
+a.card {
+  transition: transform 0.3s ease;
+}
+a.card:hover,
+a.card:focus-visible {
+  transform: rotate(0deg) translateY(-4px) !important;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows li {
+  padding: 16px 0;
+  border-bottom: 2px dotted var(--grid);
+}
+.rows .a {
+  font-weight: 700;
+  font-size: 17px;
+}
+.rows .b {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.chip {
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cta-box {
+  border: 2px dashed var(--pen);
+  border-radius: 22px;
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+.cta-box h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 44px);
+  letter-spacing: -0.03em;
+  max-width: 640px;
+}
+
+/* ---------- Dust transition ---------- */
+.dust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+}
+.dusting main {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent var(--sweep), #000 calc(var(--sweep) + 18%));
+  mask-image: linear-gradient(90deg, transparent 0%, transparent var(--sweep), #000 calc(var(--sweep) + 18%));
+  filter: blur(var(--blur));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

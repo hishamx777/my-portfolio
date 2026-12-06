@@ -1,0 +1,40 @@
+{
+  "headlinePrefix": "Hisham =",
+  "note": "this is the plan board. follow the red string.",
+  "captions": {
+    "builder": "the builder: IQHire",
+    "engineer": "the engineer: class of 2026",
+    "mentor": "the mentor: Aitronix"
+  },
+  "planTitle": "Plan for 2027",
+  "plan": [
+    {
+      "text": "graduate (Excellent)",
+      "done": true
+    },
+    {
+      "text": "teach AI at Aitronix",
+      "done": true
+    },
+    {
+      "text": "land my first AI role",
+      "done": false
+    },
+    {
+      "text": "ship the IQHire MVP",
+      "done": false
+    },
+    {
+      "text": "first pilot with a call center",
+      "done": false
+    }
+  ],
+  "roadmapTitle": "IQHire roadmap",
+  "roadmapText": "voice answers (Whisper) → graded against a knowledge base → follow-up questions → anti-cheat (YOLOv8) → ranked shortlist",
+  "roadmapLink": "see the product",
+  "lookingTitle": "Looking for",
+  "lookingText": "an AI / ML engineering role or a paid internship. Cairo or remote. I learn fast and I ship.",
+  "lookingLink": "see my work and CV",
+  "mentorNote": "explaining it out loud is how I check I really get it",
+  "footerNote": "Got a role or an idea?"
+}
