@@ -1,0 +1,128 @@
+{
+  "metaTitle": "Hisham Mislhy, AI engineer open to work",
+  "metaDescription": "Computer Science graduate (2026, AI track) looking for an AI / ML engineering role or paid internship, in Cairo or remote.",
+  "kicker": "the engineer",
+  "title": "Just graduated. Give me a real problem.",
+  "intro": "Computer Science graduate (2026, AI track) looking for an AI / ML engineering role or a paid internship, in Cairo or remote. I have taught it and shipped it; now I want to build it with a team.",
+  "cvLabel": "Download my CV",
+  "photoCaption": "graduation project: Excellent",
+  "workTitle": "Selected work",
+  "projects": [
+    {
+      "tag": "building now",
+      "name": "IQHire",
+      "description": "AI interview platform: voice answers, knowledge-base grading, follow-up questions and anti-cheat.",
+      "href": "/builder"
+    },
+    {
+      "tag": "LLM + RAG",
+      "name": "CV Analysis Assistant",
+      "description": "Ask questions about a resume: retrieval over the CV with Gemini and FAISS.",
+      "href": "https://github.com/hishamx777/cv_analysis"
+    },
+    {
+      "tag": "NLP",
+      "name": "Arabic Sentiment Classifier",
+      "description": "Sentiment analysis for Arabic text.",
+      "href": "https://github.com/hishamx777/arabic-sentiment-classifier"
+    },
+    {
+      "tag": "LLM + RAG",
+      "name": "Document Q&A Chatbot",
+      "description": "Upload a PDF and ask it questions. Gemini, LangChain and Streamlit.",
+      "href": "https://github.com/hishamx777/ChatBot_NTI"
+    },
+    {
+      "tag": "deep learning",
+      "name": "Fashion-MNIST CNN",
+      "description": "Image classifier at about 88% accuracy. Now my teaching notebook.",
+      "href": "https://github.com/hishamx777/Fashion_Mnist"
+    },
+    {
+      "tag": "freelance",
+      "name": "AI Automation Agent",
+      "description": "An LLM agent that answers leads and schedules tasks through function calling.",
+      "href": ""
+    }
+  ],
+  "educationTitle": "Education",
+  "education": [
+    {
+      "title": "B.Sc. Computer Science, AI track",
+      "detail": "Higher Institute of Computer Science and Information Systems, 6th of October. 2021 to 2026. Graduation project graded Excellent."
+    },
+    {
+      "title": "NLP training, NTI",
+      "detail": "120 hours, grade 97.5%. NLTK, spaCy, transformers."
+    },
+    {
+      "title": "AI track, NTI and Huawei",
+      "detail": "90 hours, grade 98.5%. Machine learning, deep learning, CNNs."
+    },
+    {
+      "title": "AI Diploma, Instant Software Solutions",
+      "detail": "170 hours. ML, NLP, MLOps basics, deployment."
+    }
+  ],
+  "honorsTitle": "Honors",
+  "honors": [
+    {
+      "title": "Certificate of Honor, NTI",
+      "detail": "Top-performing students nationwide, Nov 2025"
+    },
+    {
+      "title": "HCIA-AI V4.0, Huawei ICT Academy",
+      "detail": "Aug 2025"
+    }
+  ],
+  "toolkitTitle": "Toolkit",
+  "toolkit": [
+    {
+      "group": "ML and DL",
+      "items": [
+        "PyTorch",
+        "TensorFlow / Keras",
+        "Scikit-learn",
+        "CNNs"
+      ]
+    },
+    {
+      "group": "NLP and LLMs",
+      "items": [
+        "Transformers",
+        "LangChain",
+        "RAG",
+        "FAISS",
+        "Gemini API",
+        "Whisper"
+      ]
+    },
+    {
+      "group": "build and ship",
+      "items": [
+        "Python",
+        "FastAPI",
+        "Streamlit",
+        "SQL",
+        "Git",
+        "Azure"
+      ]
+    }
+  ],
+  "quotesTitle": "What my instructors said",
+  "quotes": [
+    {
+      "text": "Incredibly detail-oriented, consistently delivers high-quality work.",
+      "by": "Instructor at Instant"
+    },
+    {
+      "text": "Strong technical knowledge and excellent communication. He makes complex ideas easy to follow.",
+      "by": "Instructor at NTI"
+    }
+  ],
+  "ctaTitle": "Hiring a junior AI engineer? I'm ready.",
+  "ctaButton": {
+    "label": "Email me",
+    "href": "mailto:h.mislhy.ai@gmail.com?subject=Opportunity"
+  }
+}

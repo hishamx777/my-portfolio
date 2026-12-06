@@ -1,0 +1,70 @@
+{
+  "metaTitle": "IQHire, built by Hisham Mislhy",
+  "metaDescription": "IQHire runs the first-round interview: voice answers, knowledge-base grading, follow-up questions and anti-cheat.",
+  "kicker": "the builder",
+  "title": "Hiring 100 agents shouldn't take 100 interviews.",
+  "intro": "IQHire runs the first-round interview: candidates answer out loud, the AI grades every answer against a real knowledge base, asks follow-ups and flags cheating. Your team only meets the people worth meeting.",
+  "primaryCta": {
+    "label": "Talk about a pilot",
+    "href": "mailto:h.mislhy.ai@gmail.com?subject=IQHire%20pilot"
+  },
+  "secondaryCta": {
+    "label": "See the prototype",
+    "href": "https://github.com/hishamx777/ACUhire"
+  },
+  "photoCaption": "coffee in hand, plan in head",
+  "stepsTitle": "How an interview runs",
+  "stepsNote": "the target design, being built now",
+  "steps": [
+    {
+      "title": "listen",
+      "text": "The candidate answers out loud; Whisper turns it into text."
+    },
+    {
+      "title": "grade",
+      "text": "Each answer is checked against a technical knowledge base."
+    },
+    {
+      "title": "dig deeper",
+      "text": "A vague answer gets a follow-up question, like a real interviewer would ask."
+    },
+    {
+      "title": "watch",
+      "text": "YOLOv8 flags phones, extra people and looking away."
+    },
+    {
+      "title": "rank",
+      "text": "60% answer accuracy, 40% response time: one ranked shortlist."
+    }
+  ],
+  "stackLine": "Being built with Next.js, FastAPI, PostgreSQL, Docker, Whisper, YOLOv8 and MCP.",
+  "statusTitle": "Where it stands",
+  "statusIntro": "From prototype to product, one box at a time.",
+  "status": [
+    {
+      "text": "first working prototype",
+      "done": true
+    },
+    {
+      "text": "met companies at Cairo ICT",
+      "done": true
+    },
+    {
+      "text": "pitch call-center and recruitment firms",
+      "done": false
+    },
+    {
+      "text": "apply to Creativa Hub",
+      "done": false
+    },
+    {
+      "text": "first paying pilot",
+      "done": false
+    }
+  ],
+  "ctaTitle": "Hiring at volume? Be one of the first pilots.",
+  "ctaButton": {
+    "label": "Email me about a pilot",
+    "href": "mailto:h.mislhy.ai@gmail.com?subject=IQHire%20pilot"
+  }
+}
