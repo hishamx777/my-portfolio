@@ -17,7 +17,7 @@ export function Header({ current }: { current?: ChapterKey }) {
           back to the board
         </EraseLink>
       ) : (
-        <Link href="/" className="nm">
+        <Link href="/" className="nm home">
           {profile.name}
         </Link>
       )}
@@ -37,12 +37,11 @@ export function Header({ current }: { current?: ChapterKey }) {
           )}
         </nav>
       ) : (
-        <nav aria-label="Contact">
-          <a href={`mailto:${profile.email}`}>Email</a>
-          {whatsappUrl && <a href={whatsappUrl}>WhatsApp</a>}
+        <nav aria-label="Contact" className="contact">
           {profile.github && <a href={profile.github}>GitHub</a>}
           {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
-          {profile.kaggle && <a href={profile.kaggle}>Kaggle</a>}
+          <a href={`mailto:${profile.email}`}>Email</a>
+          {whatsappUrl && <a href={whatsappUrl}>WhatsApp</a>}
         </nav>
       )}
 

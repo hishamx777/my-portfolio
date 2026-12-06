@@ -36,6 +36,7 @@ export default function EngineerPage() {
         }
       />
 
+      {c.projects.length > 0 && (
       <section className="sec">
         <SectionTitle
           title={c.workTitle}
@@ -47,10 +48,12 @@ export default function EngineerPage() {
         />
         <CardGrid items={c.projects} />
       </section>
+      )}
 
       <section className="sec" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 48 }}>
+        {(c.education.length > 0 || c.honors.length > 0) && (
         <div>
-          <SectionTitle title={c.educationTitle} />
+          {c.education.length > 0 && <SectionTitle title={c.educationTitle} />}
           <Rows items={c.education} />
           {c.honors.length > 0 && (
             <div style={{ marginTop: 36 }}>
@@ -59,6 +62,8 @@ export default function EngineerPage() {
             </div>
           )}
         </div>
+        )}
+        {c.toolkit.length > 0 && (
         <div>
           <SectionTitle title={c.toolkitTitle} />
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -78,6 +83,7 @@ export default function EngineerPage() {
             ))}
           </div>
         </div>
+        )}
       </section>
 
       {c.quotes.length > 0 && (

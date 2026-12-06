@@ -11,24 +11,37 @@ import { config, fields, singleton } from "@keystatic/core";
 
 const REPO = "hishamx777/my-portfolio";
 
-const text = (label: string, description?: string) => fields.text({ label, description, validation: { isRequired: true } });
-const longText = (label: string, description?: string) => fields.text({ label, description, multiline: true, validation: { isRequired: true } });
+// `max` limits keep long text from breaking the layout (mostly the home board, where
+// every note has a fixed spot). The editor shows the limit and refuses to save past it.
+const text = (label: string, description?: string, max = 120) =>
+  fields.text({ label, description, validation: { isRequired: true, length: { min: 1, max } } });
+const longText = (label: string, description?: string, max = 400) =>
+  fields.text({ label, description, multiline: true, validation: { isRequired: true, length: { min: 1, max } } });
+/** Optional line: leave it empty and it is not shown. */
+const optional = (label: string, max = 160) => fields.text({ label, description: "Optional. Leave empty to hide.", validation: { length: { max } } });
 // Plain text, not fields.url: links can be "/builder" or "mailto:..." too.
 const href = (label = "Link", description = "https://..., mailto:you@x.com or /builder") => fields.text({ label, description });
 const link = (label: string) => fields.object({ label: text(`${label}: text`), href: href(`${label}: link`) });
-const checklist = (label: string) =>
-  fields.array(fields.object({ text: text("Item"), done: fields.checkbox({ label: "Done (crossed out)" }) }), {
+const checklist = (label: string, max: number, itemMax: number) =>
+  fields.array(fields.object({ text: text("Item", undefined, itemMax), done: fields.checkbox({ label: "Done (crossed out)" }) }), {
     label,
+    description: `Up to ${max} items. Drag to reorder. Leave empty to hide.`,
+    validation: { length: { max } },
     itemLabel: (p) => `${p.fields.done.value ? "✓" : "○"} ${p.fields.text.value}`,
   });
 const quotes = (label: string) =>
   fields.array(fields.object({ text: longText("Quote (their real words)"), by: text("Who said it", "e.g. Aitronix student") }), {
     label,
     description: "Leave empty to hide the section.",
+    validation: { length: { max: 6 } },
     itemLabel: (p) => p.fields.text.value,
   });
 const entries = (label: string) =>
-  fields.array(fields.object({ title: text("Title"), detail: longText("Detail") }), { label, itemLabel: (p) => p.fields.title.value });
+  fields.array(fields.object({ title: text("Title"), detail: longText("Detail") }), {
+    label,
+    description: "Add, remove or drag to reorder. Leave empty to hide the section.",
+    itemLabel: (p) => p.fields.title.value,
+  });
 const cards = (label: string) =>
   fields.array(
     fields.object({
@@ -37,7 +50,7 @@ const cards = (label: string) =>
       description: longText("Description"),
       href: href("Link", "Optional. Leave empty for a card without a link."),
     }),
-    { label, itemLabel: (p) => p.fields.name.value },
+    { label, description: "Add, remove or drag to reorder. Leave empty to hide the section.", itemLabel: (p) => p.fields.name.value },
   );
 const photo = (label: string) => fields.image({ label, directory: "public/images", publicPath: "/images/", validation: { isRequired: true } });
 const seo = {
@@ -70,7 +83,6 @@ export default config({
         }),
         github: href("GitHub"),
         linkedin: href("LinkedIn"),
-        kaggle: href("Kaggle"),
         cvFile: fields.file({ label: "CV (PDF)", description: "Upload your CV. The Download CV button only shows when a file is here.", directory: "public/files", publicPath: "/files/" }),
         photos: fields.object(
           {
@@ -84,7 +96,7 @@ export default config({
           { label: "Photos" },
         ),
         chapters: fields.object(
-          { builder: text("Builder"), engineer: text("Engineer"), mentor: text("Mentor") },
+          { builder: text("Builder", undefined, 14), engineer: text("Engineer", undefined, 14), mentor: text("Mentor", undefined, 14) },
           { label: "Chapter names", description: "The three words in the headline and the menu" },
         ),
       },
@@ -94,22 +106,26 @@ export default config({
       path: "content/home",
       format: { data: "json" },
       schema: {
-        headlinePrefix: text("Headline start", 'e.g. "Hisham ="'),
-        note: text("Handwritten note next to the headline"),
+        headlinePrefix: text("Headline start", 'e.g. "Hisham ="', 20),
+        note: text("Handwritten note next to the headline", undefined, 70),
         captions: fields.object(
-          { builder: text("Builder photo caption"), engineer: text("Engineer photo caption"), mentor: text("Mentor photo caption") },
+          {
+            builder: text("Builder photo caption", undefined, 36),
+            engineer: text("Engineer photo caption", undefined, 36),
+            mentor: text("Mentor photo caption", undefined, 36),
+          },
           { label: "Photo captions" },
         ),
-        planTitle: text("Sticky note title"),
-        plan: checklist("Sticky note checklist"),
-        roadmapTitle: text("Roadmap note: title"),
-        roadmapText: longText("Roadmap note: text"),
-        roadmapLink: text("Roadmap note: link text"),
-        lookingTitle: text("Looking-for note: title"),
-        lookingText: longText("Looking-for note: text"),
-        lookingLink: text("Looking-for note: link text"),
-        mentorNote: text("Small note under the mentor photo"),
-        footerNote: text("Footer line before your email"),
+        planTitle: text("Sticky note title", undefined, 24),
+        plan: checklist("Sticky note checklist", 5, 30),
+        roadmapTitle: text("Roadmap note: title", undefined, 30),
+        roadmapText: longText("Roadmap note: text", undefined, 150),
+        roadmapLink: text("Roadmap note: link text", undefined, 30),
+        lookingTitle: text("Looking-for note: title", undefined, 30),
+        lookingText: longText("Looking-for note: text", undefined, 120),
+        lookingLink: text("Looking-for note: link text", undefined, 30),
+        mentorNote: text("Small note under the mentor photo", undefined, 60),
+        footerNote: text("Footer line before your email", undefined, 60),
       },
     }),
     builder: singleton({
@@ -125,15 +141,16 @@ export default config({
         secondaryCta: link("Second button"),
         photoCaption: text("Photo caption"),
         stepsTitle: text("Steps: section title"),
-        stepsNote: text("Steps: handwritten note"),
-        steps: fields.array(fields.object({ title: text("Step name"), text: longText("Step text") }), {
+        stepsNote: optional("Steps: handwritten note", 60),
+        steps: fields.array(fields.object({ title: text("Step name", undefined, 30), text: longText("Step text", undefined, 160) }), {
           label: "Steps",
+          description: "Add, remove or drag to reorder. Leave empty to hide the section.",
           itemLabel: (p) => p.fields.title.value,
         }),
-        stackLine: text("Tech stack line"),
+        stackLine: optional("Tech stack line"),
         statusTitle: text("Status: section title"),
-        statusIntro: text("Status: intro"),
-        status: checklist("Status checklist"),
+        statusIntro: optional("Status: intro"),
+        status: checklist("Status checklist", 10, 60),
         ctaTitle: text("Closing box: title"),
         ctaButton: link("Closing box button"),
       },
@@ -158,10 +175,10 @@ export default config({
         toolkitTitle: text("Toolkit: section title"),
         toolkit: fields.array(
           fields.object({
-            group: text("Group name"),
-            items: fields.array(text("Tool"), { label: "Tools", itemLabel: (p) => p.value }),
+            group: text("Group name", undefined, 30),
+            items: fields.array(text("Tool", undefined, 30), { label: "Tools", itemLabel: (p) => p.value }),
           }),
-          { label: "Toolkit groups", itemLabel: (p) => p.fields.group.value },
+          { label: "Toolkit groups", description: "Add, remove or drag to reorder. Leave empty to hide the section.", itemLabel: (p) => p.fields.group.value },
         ),
         quotesTitle: text("Quotes: section title"),
         quotes: quotes("Quotes from instructors"),

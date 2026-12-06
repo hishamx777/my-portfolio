@@ -22,7 +22,6 @@ export type Profile = {
   whatsapp: string;
   github: string;
   linkedin: string;
-  kaggle: string;
   cvFile: string;
   photos: Record<ChapterKey, string> & Record<`${ChapterKey}Alt`, string>;
   chapters: Record<ChapterKey, string>;
@@ -59,11 +58,11 @@ export type Builder = ChapterBase & {
   primaryCta: Link;
   secondaryCta: Link;
   stepsTitle: string;
-  stepsNote: string;
+  stepsNote?: string;
   steps: { title: string; text: string }[];
-  stackLine: string;
+  stackLine?: string;
   statusTitle: string;
-  statusIntro: string;
+  statusIntro?: string;
   status: CheckItem[];
 };
 

@@ -114,6 +114,15 @@ a.hl:focus-visible {
   font-size: 15px;
   font-weight: 600;
 }
+/* Home: contact links sit right next to the name; the theme button stays on the right. */
+.hdr .nm.home {
+  margin-right: 0;
+}
+.hdr nav.contact {
+  margin-right: auto;
+  border-left: 2px solid var(--grid);
+  padding-left: 20px;
+}
 .hdr nav .off {
   color: var(--muted);
   background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 100% 0;
@@ -150,6 +159,13 @@ a.hl:focus-visible {
   .hdr nav {
     order: 3;
     flex-basis: 100%;
+  }
+  .hdr .nm.home {
+    margin-right: auto;
+  }
+  .hdr nav.contact {
+    border-left: 0;
+    padding-left: 0;
   }
 }
 
@@ -243,9 +259,15 @@ a.polaroid:focus-visible {
 }
 
 /* ---------- Plan board ---------- */
+/* Text on the board scales with the board itself (cqw), not the window,
+   so notes keep their size relative to the photos at every width. */
 .board {
   position: relative;
   aspect-ratio: 16 / 10;
+  container-type: inline-size;
+}
+.board .polaroid .cap {
+  font-size: clamp(16px, 1.9cqw, 26px);
 }
 .board .it {
   position: absolute;
@@ -264,7 +286,7 @@ a.polaroid:focus-visible {
 }
 .board .note {
   font-family: var(--font-caveat), cursive;
-  font-size: clamp(20px, 1.75vw, 28px);
+  font-size: clamp(17px, 1.85cqw, 26px);
   line-height: 1.2;
 }
 .board .note .t {

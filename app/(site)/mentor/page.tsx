@@ -21,17 +21,21 @@ export default function MentorPage() {
         actions={<Actions primary={c.primaryCta} secondary={c.secondaryCta} />}
       />
 
-      <section className="sec">
-        <SectionTitle title={c.teachTitle} />
-        <CardGrid items={c.topics} />
-      </section>
+      {c.topics.length > 0 && (
+        <section className="sec">
+          <SectionTitle title={c.teachTitle} />
+          <CardGrid items={c.topics} />
+        </section>
+      )}
 
-      <section className="sec">
-        <SectionTitle title={c.logTitle} />
-        <div style={{ maxWidth: 760 }}>
-          <Rows items={c.log} />
-        </div>
-      </section>
+      {c.log.length > 0 && (
+        <section className="sec">
+          <SectionTitle title={c.logTitle} />
+          <div style={{ maxWidth: 760 }}>
+            <Rows items={c.log} />
+          </div>
+        </section>
+      )}
 
       {c.quotes.length > 0 && (
         <section className="sec">

@@ -48,8 +48,8 @@ export function PlanBoard() {
 
       <div className="it sticky" style={{ left: "38%", top: "4%", width: "24%", transform: "rotate(1.5deg)", padding: "1.6% 1.8%" }}>
         <span className="pin" aria-hidden="true" />
-        <h2 style={{ margin: 0, fontWeight: 700, fontSize: "clamp(24px, 2.2vw, 34px)", lineHeight: 1 }}>{home.planTitle}</h2>
-        <div style={{ marginTop: 10, fontSize: "clamp(18px, 1.55vw, 25px)", lineHeight: 1.25 }}>
+        <h2 style={{ margin: 0, fontWeight: 700, fontSize: "clamp(20px, 2.4cqw, 32px)", lineHeight: 1 }}>{home.planTitle}</h2>
+        <div style={{ marginTop: 10, fontSize: "clamp(16px, 1.7cqw, 23px)", lineHeight: 1.25 }}>
           <Checklist items={home.plan} />
         </div>
       </div>
@@ -97,7 +97,7 @@ export function PlanBoard() {
         style={{ left: "40%", top: "51%", width: "20%", padding: "1.1% 1.1% 1.4%" }}
       />
 
-      <div className="it note" style={{ left: "63%", top: "88%", width: "20%", color: "var(--muted)", fontSize: "clamp(18px, 1.5vw, 24px)", transform: "rotate(-2deg)" }}>
+      <div className="it note" style={{ left: "63%", top: "88%", width: "20%", color: "var(--muted)", fontSize: "clamp(15px, 1.6cqw, 22px)", transform: "rotate(-2deg)" }}>
         <span className="pin" aria-hidden="true" />
         {home.mentorNote}
       </div>
