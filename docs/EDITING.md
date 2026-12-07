@@ -28,7 +28,7 @@ commit and push them, and Vercel deploys the site.
 
 ## Option 2: edit on the live site (one-time setup, about 10 minutes)
 
-After this, you open `https://my-portfolio-theta-neon-45.vercel.app/keystatic` from any
+After this, you open `https://hisham-mislhy.vercel.app/keystatic` from any
 device, sign in with GitHub, and every Save becomes a commit to `main`. Vercel redeploys
 in about a minute. Nothing else to run.
 
@@ -45,7 +45,7 @@ in about a minute. Nothing else to run.
 5. In Vercel: Project → Settings → Environment Variables, add all five lines from `.env`
    (including `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`).
 6. In GitHub: Settings → Developer settings → GitHub Apps → your app → **Callback URL**, add
-   `https://my-portfolio-theta-neon-45.vercel.app/api/keystatic/github/oauth/callback`.
+   `https://hisham-mislhy.vercel.app/api/keystatic/github/oauth/callback`.
 7. Redeploy on Vercel. Open `/keystatic` on the live site and sign in.
 
 `.env` holds secrets. It is in `.gitignore`; never commit it.
