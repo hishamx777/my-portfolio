@@ -22,7 +22,7 @@ const caveat = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://my-portfolio-theta-neon-45.vercel.app"),
+  metadataBase: new URL("https://hisham-mislhy.vercel.app"),
   title: { default: `${profile.name}, ${profile.role}`, template: `%s | ${profile.name}` },
   description: profile.description,
   openGraph: { type: "website", siteName: profile.name },
