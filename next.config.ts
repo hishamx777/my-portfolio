@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Development only: in GitHub mode Keystatic moves the editor from localhost to
+  // 127.0.0.1 (GitHub sign-in needs it), and Next.js blocks dev scripts from other hosts.
+  allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
