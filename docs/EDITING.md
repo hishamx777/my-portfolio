@@ -36,9 +36,12 @@ in about a minute. Nothing else to run.
    ```
    NEXT_PUBLIC_KEYSTATIC_STORAGE=github
    ```
-2. Run `npm run dev` and open http://localhost:3000/keystatic.
-3. Keystatic offers to **create a GitHub App**. Accept, give it a name (for example
-   `hisham-site-editor`), and install it on the `my-portfolio` repository only.
+2. Run `npm run dev` (on Windows PowerShell: `npm.cmd run dev`) and open
+   http://localhost:3000/keystatic. It moves to 127.0.0.1; that is expected.
+3. Click **Log in with GitHub**. The **Keystatic Setup** page opens. In **Deployed App URL**
+   write `https://hisham-mislhy.vercel.app`, leave the organization empty, and create the
+   app. Give it a name (for example `hisham-site-editor`) and install it on the
+   `my-portfolio` repository only.
 4. When you come back, Keystatic has added four lines to `.env`:
    `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`,
    `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
